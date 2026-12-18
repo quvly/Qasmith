@@ -1,0 +1,14 @@
+{
+  "schema": "qasmith.qap.v1",
+  "name": "three-facility-layout",
+  "flows": [
+    [0, 4, 1],
+    [4, 0, 2],
+    [1, 2, 0]
+  ],
+  "distances": [
+    [0, 5, 3],
+    [5, 0, 1],
+    [3, 1, 0]
+  ]
+}

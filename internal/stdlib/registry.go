@@ -20,6 +20,7 @@ func Register(registry *extension.Registry) error {
 		functions []extension.Function
 	}{
 		{"std/optimization/tsp", []extension.Function{tspFunction()}},
+		{"std/optimization/qap", []extension.Function{qapFunction()}},
 		{"std/optimization/qaoa", []extension.Function{qaoaFunction()}},
 		{"std/optimization/qubo", quboFunctions()},
 	} {

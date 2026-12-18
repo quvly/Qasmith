@@ -296,6 +296,9 @@ qasmith qaoa --help
 
 # Run TSP solver
 qasmith tsp --help
+
+# Run quadratic assignment solver
+qasmith qap --help
 ```
 
 ### Project Commands
