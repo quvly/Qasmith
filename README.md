@@ -69,7 +69,7 @@ The repository includes this circuit in [examples/program.smith](examples/progra
 
 ## Where to go next
 
-- **Optimization:** The Go packages under `pkg/optimization` build and evaluate QUBO and Ising models, QAOA circuits, and TSP solvers. See the [QUBO guide](docs/optimization/qubo.md), [QAOA guide](docs/optimization/qaoa.md), and [TSP guide](docs/optimization/tsp.md).
+- **Optimization:** The Go packages under `pkg/optimization` build and evaluate QUBO and Ising models, QAOA circuits, TSP solvers, and QAP solvers. See the [QUBO guide](docs/optimization/qubo.md), [QAOA guide](docs/optimization/qaoa.md), [TSP guide](docs/optimization/tsp.md), and [QAP guide](docs/optimization/qap.md).
 - **Smith examples:** The root [program.smith](program.smith) builds a QUBO and returns a QAOA circuit. The [TSP source example](tsp.smith) solves the travelling salesman problem. Browse more in [examples/](examples/).
 - **Real-world TSP:** Load CSV distance matrices with `qasmith csv-to-smith`. See the [TSP CSV example](examples/tsp-csv/README.md).
 - **Language and modules:** [Circuit construction](docs/circuit-construction.md), [language syntax](docs/language.md), [modules and imports](docs/modules.md), [packages](docs/packages.md).

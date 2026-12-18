@@ -45,6 +45,12 @@ A complete application solving the TSP with quantum optimization:
 
 - [TSP Guide](tsp.md) — API, limits, and route interpretation
 
+### Quadratic Assignment Problem (QAP)
+
+Assign facilities to locations when the objective depends on pairs of assignments:
+
+- [QAP Guide](qap.md) — matrices, penalty encoding, limits, and QAPLIB input
+
 ## Standalone libraries
 
 The Go packages under `pkg/optimization` build and evaluate QUBO and Ising models, convert between energy conventions, add penalties, serialize models, and solve small QUBOs by bounded exhaustive search.

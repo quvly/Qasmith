@@ -93,6 +93,8 @@ nav:
     - TSP:
       - Overview: optimization/tsp.md
       - Language Integration: optimization/tsp-language.md
+    - QAP:
+      - Overview: optimization/qap.md
     - Advanced:
       - Custom Models: optimization/custom-models.md
       - Penalties: optimization/penalties.md

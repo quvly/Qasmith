@@ -15,6 +15,7 @@ import (
 	"github.com/quvly/Qasmith/pkg/ir"
 	"github.com/quvly/Qasmith/pkg/optimization/plan"
 	"github.com/quvly/Qasmith/pkg/optimization/qaoa"
+	"github.com/quvly/Qasmith/pkg/optimization/qap"
 	"github.com/quvly/Qasmith/pkg/optimization/qubo"
 	"github.com/quvly/Qasmith/pkg/optimization/tsp"
 	"github.com/quvly/Qasmith/pkg/qasmith"
@@ -124,6 +125,39 @@ func TestSmithOptimizationEquivalence(t *testing.T) {
 				t.Fatalf("unexpected decoded output %+v", out)
 			}
 		})
+	}
+}
+
+func TestSmithQAPOptimization(t *testing.T) {
+	path := fixture(t, map[string]string{
+		"main.smith": `import { qap } from "std/optimization/qap";
+import { qaoa } from "std/optimization/qaoa";
+fn main() -> MeasuredResult {
+    let flows = [[0,4,1],[4,0,2],[1,2,0]];
+    let costs = [[0,5,3],[5,0,1],[3,1,0]];
+    let problem = qap(flows, costs);
+    return qaoa(problem, [0.4], [0.3]);
+}`,
+	})
+	ctx := context.Background()
+	compiler := qasmith.Compiler{}
+	requireOK(t, compiler.Check(path))
+	p, err := compiler.Prepare(path)
+	requireOK(t, err)
+	recipe, ok := p.Plan.(plan.Plan)
+	if !ok || recipe.Variables() != 9 || recipe.Layers() != 1 {
+		t.Fatalf("unexpected plan %+v", p.Plan)
+	}
+	code, err := p.Export()
+	requireOK(t, err)
+	if !strings.Contains(string(code), "qubit[9] q;") {
+		t.Fatal("QAP Smith circuit did not compile")
+	}
+	out, err := p.Execute(ctx, 1000, 42)
+	requireOK(t, err)
+	domain, ok := out.Optimization.Domain.(qap.ReportMetrics)
+	if !ok || domain.Classical == nil || domain.Classical.Cost != 30 {
+		t.Fatalf("unexpected QAP decoded output %+v", out)
 	}
 }
 
